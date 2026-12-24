@@ -1,8 +1,6 @@
-import React from 'react'
-
 const Footer = () => {
   return (
-    <div className='p-5 text-center text-xl max-w-screen-xl m-auto'>@all Rights Reserve </div>
+    <footer className='border-t border-blue-900 px-5 py-6 text-center text-slate-400'>© {new Date().getFullYear()} Shubham. All rights reserved.</footer>
   )
 }
 

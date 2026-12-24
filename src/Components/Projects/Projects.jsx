@@ -1,49 +1,35 @@
-import React ,{useRef} from 'react'
+import { useState } from 'react'
 import {Projects} from "../../util/data"
 import Projectcard from './Projectcard/projectcard'
-import Slider from "react-slick";
+
+const INITIAL_COUNT = 6
 
 const MyProjects = () => {
-  const sliderRef = useRef()
-
-  const settings = {
-    dots: false,
-    // infinite : true,
-    speed : 500,
-    slidesToShow : 2,
-    slidesToScroll : 1,
-    arrow: false,
-    responsive : [
-      {
-        breakpoint : 769,
-        settings :{
-          slidesToShow: 1,
-          SlidesToscroll:1,
-        },
-      },
-    
-    ]
-  }
+  const [showAll, setShowAll] = useState(false)
+  const visible = showAll ? Projects : Projects.slice(0, INITIAL_COUNT)
 
   return (
-    <div id='Projects' className='max-w-screen-xl m-auto'>
-      <h2 className="py-5 text-5xl font-bold text-[#0f9df8] text-center mt-10">
-       Projects
-      </h2>
-      <div className='bg-gradient-to-br from-blue-950 to-slate-900 p-5 sm:p-10'>
-         <Slider ref = {sliderRef} {...settings} className=''>
-          {Projects.map((item)=>{
-                return <Projectcard 
-                     key = {item.title}
-                     title = {item.title}
-                     description ={item.description}
-                     GithubLink ={item.GithubLink}
-                     LiveServerLink = {item.LiveServerLink}
-                />
-          })}
-         </Slider>
+    <section id='Projects' className='section'>
+      <h2 className="section-title">Projects</h2>
+      <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+        {visible.map((item) => (
+          <Projectcard
+            key={item.title}
+            title={item.title}
+            description={item.description}
+            GithubLink={item.GithubLink}
+            LiveServerLink={item.LiveServerLink}
+          />
+        ))}
       </div>
-    </div>
+      {Projects.length > INITIAL_COUNT && (
+        <div className='mt-8 text-center'>
+          <button type="button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)} className='btn-outline'>
+            {showAll ? "Show fewer projects" : `Show all ${Projects.length} projects`}
+          </button>
+        </div>
+      )}
+    </section>
   )
 }
 

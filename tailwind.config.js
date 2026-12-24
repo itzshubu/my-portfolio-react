@@ -5,8 +5,12 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        accent: "#0f9df8",
+        navy: "#061840",
+      },
+    },
   },
   plugins: [],
 }
-

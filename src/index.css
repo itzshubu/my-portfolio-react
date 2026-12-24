@@ -2,34 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body, html {
+        overflow-x: hidden;
+    }
+    a:focus-visible, button:focus-visible {
+        @apply outline outline-2 outline-offset-4 outline-accent rounded-md;
+    }
+}
 
 @layer components {
-    .menu-item{
-        @apply  relative after:content-[""]  after:absolute after:w-full after:h-[3px] after:bottom-[-8px] after:left-[-8px] after:bg-blue-500 after:opacity-0 hover:after:opacity-100 hover:after:left-[0px] after:transition-all
+    .menu-item {
+        @apply relative text-slate-300 hover:text-white transition-colors after:content-[""] after:absolute after:left-0 after:bottom-[-6px] after:h-[2px] after:w-full after:bg-accent after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform
     }
-    .span1 {
-        @apply bg-[#1e40af4d] inline-block px-[20px] py-[7px] text-[13px] rounded-md
+    .section {
+        @apply max-w-screen-xl m-auto px-5 sm:px-10 py-12 sm:py-16 scroll-mt-16
+    }
+    .section-title {
+        @apply text-3xl sm:text-4xl font-bold text-accent mb-8
+    }
+    .card {
+        @apply rounded-lg border border-blue-900 bg-gradient-to-br from-blue-950 to-slate-900
+    }
+    .chip {
+        @apply bg-blue-800/30 text-slate-200 px-3 py-1 rounded text-sm
+    }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-accent font-semibold transition-colors
+    }
+    .btn-primary {
+        @apply btn bg-accent text-slate-950 hover:bg-sky-300 hover:border-sky-300
+    }
+    .btn-outline {
+        @apply btn text-white hover:bg-accent hover:text-slate-950
+    }
+    .field {
+        @apply mt-2 w-full rounded-md border border-blue-900 bg-slate-900 px-4 py-3 text-white focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent
     }
 }
 
-.active{
-    background-color: #172554;
-}
-html{
-    scroll-behavior: smooth;
-}
-.slick-dots li button:before{
-    color: white;
-}
-.slick-dots li.slick-active button:before{
-    color: white;
-}
-.slick-next{
-    right: -18px;
-}
-.slick-prev{
-    left: -18px;
-}
-body ,html{
-    overflow-x: hidden;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
