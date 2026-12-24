@@ -156,12 +156,12 @@ export const Work_Experience = [
         position: "MERN Stack Developer",
         duration: "June 2025 - Present",
         points: [
-            "Work on both sides of web applications: Node.js, Express.js and MongoDB on the backend, React.js on the frontend.",
+            "Work as a MERN stack developer with MongoDB, Express.js, React.js and Node.js.",
             "Review Figma designs and convert them into responsive frontend code.",
             "Use Jira to track and manage day-to-day development tasks.",
             "Use AI tools such as Cursor and Claude to improve development productivity.",
         ],
-        tags: ["Node.js", "Express.js", "MongoDB", "React.js", "Figma", "Jira", "Cursor", "Claude"],
+        tags: ["MERN Stack", "Figma", "Jira", "Cursor", "Claude"],
     },
     {
         id: "02",

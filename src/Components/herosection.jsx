@@ -3,7 +3,7 @@ import { FaIdCardAlt ,FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6"
 import { PROFILE_DATA } from "../util/data";
 import profilepic from "../assets/profilepic.jpg";
-import Resume from "../assets/MERN-intern-resume.pdf";
+import Resume from "../assets/Shubham-Resume.pdf";
 
 const Herosection = () => {
   const { name, tagline, jobTitle, yearsOfExperience, location, email, skills, github, linkedin, twitter } =
