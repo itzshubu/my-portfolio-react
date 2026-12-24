@@ -1,4 +1,4 @@
-import React,{useEffect} from "react";
+import React from "react";
 import { MdLocationPin } from "react-icons/md";
 import { MdEmail } from "react-icons/md";
 import { FaIdCardAlt ,FaGithub, FaLinkedin } from "react-icons/fa";
@@ -10,21 +10,21 @@ import Resume from "../assets/MERN-intern-resume.pdf";
 
 
 const herosection = () => {
-  let { name, tagline, jobTitle, yearsOfExperience, location, email, skills } =
+  let { name, tagline, jobTitle, yearsOfExperience, location, email, skills, github, linkedin, twitter } =
     PROFILE_DATA;
   return (
     <div id="Home" className=" max-w-screen-xl m-auto flex flex-col text-white p-6 md:p-[50px] justify-around items-center gap-5 lg:gap-0 md:flex-row bg-[#061840]">
       <div data-aos="fade-down" className="sm:w-[70%] md:w-[60%] lg:w-[40%] ">
-        <h4 className="text-xl my-2">Hi,i'm</h4>
+        <h4 className="text-xl my-2">Hi, I&apos;m</h4>
         <h1 className="text-4xl">{name}</h1>
         <h4 className="text-2xl">{jobTitle}</h4>
         <p className="mt-2">{tagline}</p>
-        <button className="bg-[#0f9df8] my-[10px] px-[15px] py-[8px] rounded-md border border-[#0f9df8] hover:bg-[#061840]">
-          Contect me
-        </button>{" "}
-        <button onClick={()=>{window.location.href=Resume,Resume.download()}} className=" ml-3 my-[10px] px-[15px] py-[8px] rounded-md border border-[#0f9df8] hover:bg-[#0f9df8]">
+        <a href="#Contact" className="inline-block bg-[#0f9df8] my-[10px] px-[15px] py-[8px] rounded-md border border-[#0f9df8] hover:bg-[#061840]">
+          Contact me
+        </a>{" "}
+        <a href={Resume} download="Shubham-Resume.pdf" className="inline-block ml-3 my-[10px] px-[15px] py-[8px] rounded-md border border-[#0f9df8] hover:bg-[#0f9df8]">
           Get Resume
-        </button>
+        </a>
       </div>
       <div data-aos="fade-up" className="bg-gradient-to-br from-blue-950 to-slate-900 p-6 sm:w-[70%] md:w-[60%] lg:w-[40%] text-center rounded-md">
         <div className="">
@@ -62,9 +62,9 @@ const herosection = () => {
           }
         </div>
         <div className="mt-3  flex flex-wrap gap-2 text-left ">
-           <div className="bg-blue-800/30 px-3 py-3 rounded"><a href="https://github.com/itzshubu"   target="_blank"><FaGithub className='text-lg md:text-xl' /></a></div>
-           <div className="bg-blue-800/30 px-3 py-3 rounded"><a href=""   target="_blank"><FaLinkedin className='text-lg md:text-xl'/></a></div>
-           <div className="bg-blue-800/30 px-3 py-3 rounded"><a href=""   target="_blank"><FaXTwitter className='text-lg md:text-xl'/></a></div>
+           <div className="bg-blue-800/30 px-3 py-3 rounded"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub className='text-lg md:text-xl' /></a></div>
+           {linkedin && <div className="bg-blue-800/30 px-3 py-3 rounded"><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin className='text-lg md:text-xl'/></a></div>}
+           {twitter && <div className="bg-blue-800/30 px-3 py-3 rounded"><a href={twitter} target="_blank" rel="noreferrer" aria-label="X"><FaXTwitter className='text-lg md:text-xl'/></a></div>}
         </div>
       </div>
     </div>

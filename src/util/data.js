@@ -14,7 +14,7 @@ export const PROFILE_DATA = {
     tagline: `A full-stack MERN, Web developer passionate about building engaging web applications and solving complex problems with code`,
     jobTitle: "MERN Stack Developer",
     location: "India",
-    yearsOfExperience: "6 month of internship in MERN stack",
+    yearsOfExperience: "MERN Stack Developer at PSquare Company",
     skills: [
         "React.js",
         "JavaScript",
@@ -27,11 +27,19 @@ export const PROFILE_DATA = {
         "Redux",
         "NodeJs",
         "Express",
-        "MongoDB"
+        "MongoDB",
+        "Figma to Code",
+        "Jira",
+        "Cursor",
+        "Claude"
     ],
     email: "shubuchoudhary1500@gmail.com",
     phone: "+91 82196-44580",
     website: "Not available yet",
+    github: "https://github.com/itzshubu",
+    // add the full profile URL here and the icon shows up in the hero section
+    linkedin: "",
+    twitter: "",
 };
 
 export const SKILLS = [
@@ -60,7 +68,11 @@ export const SKILLS = [
         skills: [
             { skill: "Visual Studio Code" , persentage : '75%'},
             { skill: "Git & Github" , persentage : '83%' },
-            { skill: "Postman" , persentage : '50%%' },
+            { skill: "Postman" , persentage : '50%' },
+            { skill: "Figma" },
+            { skill: "Jira" },
+            { skill: "Cursor" },
+            { skill: "Claude" },
         ]
     },
     {
@@ -132,25 +144,36 @@ export const SKILLS = [
 export const Work_Experience = [
     {
         id: "01",
-        company: "Infosys",
-        position: "Frontend Web Developer",
-        duration: "2016 - 2018",
-        description: "Developed responsive and interactive user interfaces for client projects using modern web technologies",
+        company: "PSquare Company, Mohali",
+        position: "MERN Stack Developer",
+        duration: "June 2025 - Present",
+        points: [
+            "Work as a MERN stack developer with MongoDB, Express.js, React.js and Node.js.",
+            "Review Figma designs and convert them into responsive frontend code.",
+            "Use Jira to track and manage day-to-day development tasks.",
+            "Use AI tools such as Cursor and Claude to improve development productivity.",
+        ],
+        tags: ["MERN Stack", "Figma", "Jira", "Cursor", "Claude"],
     },
     {
-        id: "01",
-        company: "Infosys",
-        position: "Frontend Web Developer",
-        duration: "2016 - 2018",
-        description: "Developed responsive and interactive user interfaces for client projects using modern web technologies",
-    }
+        id: "02",
+        company: "Excellence Technology, Mohali",
+        position: "MERN Stack Trainer",
+        duration: "6 months",
+        points: [
+            "Trained students at the institute in MERN stack development with MongoDB, Express.js, React.js and Node.js.",
+            "Built an e-commerce platform with user authentication, product management, cart and admin panel.",
+            "Developed LiveChatApp, a real-time one-on-one messaging app using the MERN stack and Socket.io.",
+        ],
+        tags: ["MongoDB", "Express.js", "React.js", "Node.js", "Socket.io"],
+    },
 ]
 
 export const ABOUT_ME_DATA = {
-    introduction: "Hi, I'm Shubham, A self-tought MERN Stack Developer BCA student looking for an opportunity in Web Development. Who is committed to study web development. Mindset to fullfill the life with wonderful memories and knowledge.",
+    introduction: "Hi, I'm Shubham, a self-taught MERN Stack Developer currently working at PSquare Company, Mohali. I turn Figma designs into responsive frontends, manage my work in Jira, and use AI tools like Cursor and Claude to work more productively. ",
     background: "I hold a Bachelor's degree in Computer Application from Himachal Pradesh University, Shimla. ",
-    interests: "Outside of coding, I enjoy traveling to new places, capturing moments through photography, and playing chess. I'm also an avid reader.",
-    careerGoals: "In the future, I aim to continue honing my skills as a developer, exploring new technologies, and contributing to meaningful projects that make a positive impact on people's lives",
+    interests: "Outside of coding, I enjoy traveling to new places, capturing moments through photography, and playing chess. I'm also an avid reader. ",
+    careerGoals: "In the future, I aim to continue honing my skills as a developer, exploring new technologies, and contributing to meaningful projects that make a positive impact on people's lives.",
     stats: {
         yearsOfExperience: "0",
         numberOfProjects: 0,

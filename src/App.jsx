@@ -3,6 +3,7 @@ import Navbar from "./Components/navbar";
 import Herosection from "./Components/herosection";
 import SKILLS from "./Components/skills/skills";
 import AboutMe from "./Components/Aboutme";
+import Experience from "./Components/Experience";
 import Projects from "./Components/Projects/Projects";
 import Headroom from "react-headroom";
 import Contect from "./Components/Contect"
@@ -33,6 +34,7 @@ function App() {
         <div className="bg-slate-950">
           <AboutMe />
           <SKILLS />
+          <Experience />
           <Projects/>
           <Contect/>
         </div>

@@ -23,7 +23,7 @@ function skills() {
             </div>;
           })}
         </div>
-        <div data-aos="fade-left" className="border border-[#74a1fcb3]   h-[306.67px] rounded-md bg-gradient-to-br from-slate-950 to-blue-950">
+        <div data-aos="fade-left" className="border border-[#74a1fcb3]   min-h-[306.67px] rounded-md bg-gradient-to-br from-slate-950 to-blue-950">
             <Skillinfo
              title = {data.title}
              skills = {data.skills}
