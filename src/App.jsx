@@ -1,4 +1,4 @@
-import { useState,useEffect } from "react";
+import { useEffect } from "react";
 import Navbar from "./Components/navbar";
 import Herosection from "./Components/herosection";
 import SKILLS from "./Components/skills/skills";
@@ -13,34 +13,29 @@ import AOS from 'aos';
 import 'aos/dist/aos.css';
 
 function App() {
-  const [count, setCount] = useState(0);
-
   useEffect(() =>{
     AOS.init({
-      duration : 1000,
-      once : false,
-      offset: 120
+      duration : 600,
+      once : true,
+      offset: 60,
+      disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     })
   },[]);
   return (
-    <>
-      <div className="m-auto text-white bg-blue-950">
-        <Headroom>
+    <div className="text-white bg-slate-950">
+      <Headroom style={{ zIndex: 50 }}>
         <Navbar />
-        </Headroom>
-        <div className="bg-[#061840]">
+      </Headroom>
+      <main>
         <Herosection />
-        </div>
-        <div className="bg-slate-950">
-          <AboutMe />
-          <SKILLS />
-          <Experience />
-          <Projects/>
-          <Contect/>
-        </div>
-        <Footer/>
-      </div>
-    </>
+        <AboutMe />
+        <SKILLS />
+        <Experience />
+        <Projects/>
+        <Contect/>
+      </main>
+      <Footer/>
+    </div>
   );
 }
 

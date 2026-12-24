@@ -28,6 +28,9 @@ export const PROFILE_DATA = {
         "NodeJs",
         "Express",
         "MongoDB",
+        "REST APIs",
+        "JWT Auth",
+        "Socket.io",
         "Figma to Code",
         "Jira",
         "Cursor",
@@ -35,10 +38,10 @@ export const PROFILE_DATA = {
     ],
     email: "shubuchoudhary1500@gmail.com",
     phone: "+91 82196-44580",
-    website: "Not available yet",
+    website: "",
     github: "https://github.com/itzshubu",
-    // add the full profile URL here and the icon shows up in the hero section
-    linkedin: "",
+    // a link left empty hides its icon in the hero section
+    linkedin: "https://www.linkedin.com/in/shubham-choudhary-1b490024b",
     twitter: "",
 };
 
@@ -59,7 +62,12 @@ export const SKILLS = [
         skills: [
             { skill: "Node.js" , persentage : '70%'},
             { skill: "Express.js" , persentage : '65%' },
-            { skill: "Mongodb" , persentage : '70%' },
+            { skill: "MongoDB" , persentage : '70%' },
+            { skill: "REST APIs" },
+            { skill: "Mongoose" },
+            { skill: "JWT Authentication" },
+            { skill: "Socket.io" },
+            { skill: "Nodemailer" },
         ]
     },
     {
@@ -148,12 +156,12 @@ export const Work_Experience = [
         position: "MERN Stack Developer",
         duration: "June 2025 - Present",
         points: [
-            "Work as a MERN stack developer with MongoDB, Express.js, React.js and Node.js.",
+            "Work on both sides of web applications: Node.js, Express.js and MongoDB on the backend, React.js on the frontend.",
             "Review Figma designs and convert them into responsive frontend code.",
             "Use Jira to track and manage day-to-day development tasks.",
             "Use AI tools such as Cursor and Claude to improve development productivity.",
         ],
-        tags: ["MERN Stack", "Figma", "Jira", "Cursor", "Claude"],
+        tags: ["Node.js", "Express.js", "MongoDB", "React.js", "Figma", "Jira", "Cursor", "Claude"],
     },
     {
         id: "02",
@@ -164,13 +172,14 @@ export const Work_Experience = [
             "Trained students at the institute in MERN stack development with MongoDB, Express.js, React.js and Node.js.",
             "Built an e-commerce platform with user authentication, product management, cart and admin panel.",
             "Developed LiveChatApp, a real-time one-on-one messaging app using the MERN stack and Socket.io.",
+            "Wrote the backend for both projects: Express.js REST APIs, JWT authentication and MongoDB data models.",
         ],
         tags: ["MongoDB", "Express.js", "React.js", "Node.js", "Socket.io"],
     },
 ]
 
 export const ABOUT_ME_DATA = {
-    introduction: "Hi, I'm Shubham, a self-taught MERN Stack Developer currently working at PSquare Company, Mohali. I turn Figma designs into responsive frontends, manage my work in Jira, and use AI tools like Cursor and Claude to work more productively. ",
+    introduction: "Hi, I'm Shubham, a self-taught MERN Stack Developer currently working at PSquare Company, Mohali. I build REST APIs with Node.js, Express.js and MongoDB, turn Figma designs into responsive frontends, manage my work in Jira, and use AI tools like Cursor and Claude to work more productively. ",
     background: "I hold a Bachelor's degree in Computer Application from Himachal Pradesh University, Shimla. ",
     interests: "Outside of coding, I enjoy traveling to new places, capturing moments through photography, and playing chess. I'm also an avid reader. ",
     careerGoals: "In the future, I aim to continue honing my skills as a developer, exploring new technologies, and contributing to meaningful projects that make a positive impact on people's lives.",
@@ -183,19 +192,43 @@ export const ABOUT_ME_DATA = {
 
 export const Projects = [
     {
+        title: "Sline Sales - CRM for Elevator Businesses",
+        description: "A web application for elevator businesses to track leads, move deals through stages, and manage installations and service in one workspace.",
+        GithubLink: "",
+        LiveServerLink: "https://sales.slinetechnologies.com/418d8d35-0b49-4d50-8c2c-4d9e1de1a6a5/portfolio"
+    },
+    {
         title: "LiveChatApp - Real-Time Chat Application (MERN + Socket.io)",
-        description: "LiveChatApp is a real-time one-on-one messaging application built using the MERN stack (MongoDB, Express.js, React.js, Node.js) and Socket.io.",
+        description: "A real-time one-on-one messaging app. The Express.js backend handles JWT authentication, password hashing and message storage in MongoDB, while Socket.io delivers messages and online status live.",
         GithubLink: "https://github.com/itzshubu/LiveChatApp",
         LiveServerLink: "https://chat-app-deploye.onrender.com"
     },
     {
         title: "E-Commerce Website (MERN Stack)",
-        description: "This full-stack e-commerce platform is built using the MERN stack (MongoDB, Express.js, React.js, Node.js).",
+        description: "A full-stack online store. The Node.js and Express.js backend provides product and cart APIs, JWT login with cookies, and email OTP signup using Nodemailer, with data stored in MongoDB.",
         GithubLink: "https://github.com/itzshubu/full-stack-ecommerce-MERN",
         LiveServerLink: "https://fullstack-ecom-mern.netlify.app/"
     },
     {
-        title: "download BCA question papers",
+        title: "Insta Content Downloader using Node.js",
+        description: "Insta Download API lets developers fetch downloadable Instagram images and videos via post URLs, simplifying media integration into apps.",
+        GithubLink: "https://github.com/itzshubu/insta-download-api",
+        LiveServerLink: ""
+    },
+    {
+        title: "Registration Form using Node.js and MongoDB",
+        description: "This project is a simple registration form built using Node.js and Mongoose. The form collects user details and stores them in a MongoDB database.",
+        GithubLink: "https://github.com/itzshubu/registration-form-using-node.js-mongoose",
+        LiveServerLink: ""
+    },
+    {
+        title: "Backend to Frontend Handling API",
+        description: "A full-stack project showcasing backend and frontend communication with a RESTful API. Built with modern JavaScript frameworks for scalable data handling.",
+        GithubLink: "https://github.com/itzshubu/Backend-to-Frontend-Handling-API",
+        LiveServerLink: ""
+    },
+    {
+        title: "BCA Question Papers Download",
         description: "A website providing BCA question papers, notes, and study materials with an easy interface. Clone and open index.html",
         GithubLink: "https://github.com/itzshubu/Bca-question-paper-download-website",
         LiveServerLink: "https://downloadbcaquestionpaper.netlify.app/"
@@ -219,7 +252,7 @@ export const Projects = [
         LiveServerLink: "https://weather-website-api-using.netlify.app/"
     },
     {
-        title: "Search countries",
+        title: "Search Countries",
         description: "RestCountries API fetches country data like population, capital, languages, and currencies. Ideal for developers integrating country-specific info.",
         GithubLink: "https://github.com/itzshubu/RestCountries",
         LiveServerLink: "https://atlas-countries.netlify.app/"
@@ -231,45 +264,27 @@ export const Projects = [
         LiveServerLink: "https://generatepasswordusingreact.netlify.app/"
     },
     {
-        title: "currency converter using reactjs",
+        title: "Currency Converter using React",
         description: "A React.js currency converter with real-time conversion, user-friendly interface, and live exchange rates fetched via a custom hook.",
         GithubLink: "https://github.com/itzshubu/Currency-Converter-Using-React.js",
         LiveServerLink: "https://currency-converter-using-reactjs.netlify.app/"
     },
     {
-        title: "Todo list using reactjs",
+        title: "Todo List using React",
         description: "Todo List app built with React and Vite. Add, edit, delete, and mark tasks complete. Great for task management and learning React.",
         GithubLink: "https://github.com/itzshubu/TodoList-using-react",
         LiveServerLink: "https://todolistbyreact03.netlify.app/"
     },
     {
-        title: "My portfolio from react.js",
+        title: "My Portfolio in React",
         description: "A personal portfolio website built with React.js, featuring a modern, responsive design, dynamic content, and smooth navigation to showcase projects and skills.",
         GithubLink: "https://github.com/itzshubu/my-portfolio-react",
         LiveServerLink: "https://shubham-portfolio-reactjs.netlify.app"
     },
     {
-        title: "E-commerce cart using react.js",
+        title: "E-Commerce Cart using React",
         description: "E-commerce app in React using React Router, useContext, and FakeStoreAPI for product listings, detail views, and cart functionality.",
         GithubLink: "https://github.com/itzshubu/e-commerce-using-react-with-router-useContext-fakestoreapi",
         LiveServerLink: "https://e-commerce-usingreact-router.netlify.app/products/all"
-    },
-    {
-        title: "Insta Content Downloader using -node.js",
-        description: "Insta Download API lets developers fetch downloadable Instagram images and videos via post URLs, simplifying media integration into apps.",
-        GithubLink: "https://github.com/itzshubu/insta-download-api",
-        LiveServerLink: ""
-    },
-    {
-        title: "Registration form using node.js and mongoDB",
-        description: "This project is a simple registration form built using Node.js and Mongoose. The form collects user details and stores them in a MongoDB database.",
-        GithubLink: "https://github.com/itzshubu/registration-form-using-node.js-mongoose",
-        LiveServerLink: ""
-    },
-    {
-        title: "Backend to Frontend Handling API",
-        description: "A full-stack project showcasing backend and frontend communication with a RESTful API. Built with modern JavaScript frameworks for scalable data handling.",
-        GithubLink: "https://github.com/itzshubu/Backend-to-Frontend-Handling-API",
-        LiveServerLink: ""
     },
 ]

@@ -1,29 +1,33 @@
-import React from 'react'
+/* eslint-disable react/prop-types */
+function Skillinfo({title, skills}) {
+  const rated = skills.filter((item) => item.persentage)
+  const others = skills.filter((item) => !item.persentage)
 
-function skillinfo({title, skills}) {
- 
   return (
-    <div className=''>
-        <h3 className='text-2xl px-9 py-5 font-bold transition-all'>{title}</h3>
-        <hr className='w-full border border-[#74a1fcb3]'/>
-        <div className='px-9 py-5'>
-            {skills.filter((item)=>item.persentage).map((item , index)=>{
-                   return <React.Fragment key={index}>
-                   <div key={`index_${index}`} className='flex justify-between'>
-                       <p>{item.skill}</p>
-                       <p>{item.persentage}</p>
-                   </div>
-                   <input type="range" min={"0"} max={"100"} readOnly={true} value={item.persentage[0]+item.persentage[1]}  className='transition-all w-full text-blue-950' />
-                   </React.Fragment> 
-            })}
-            <div className='flex flex-wrap gap-2 mt-2'>
-                {skills.filter((item)=>!item.persentage).map((item)=>{
-                    return <span key={item.skill} className='bg-blue-800/30 px-3 py-1 rounded text-sm'>{item.skill}</span>
-                })}
+    <div className='p-6 sm:p-8'>
+      <h3 className='text-2xl font-bold mb-6'>{title}</h3>
+      <ul className='space-y-5'>
+        {rated.map((item) => (
+          <li key={item.skill}>
+            <div className='flex justify-between mb-2'>
+              <span>{item.skill}</span>
+              <span className='text-slate-400 tabular-nums'>{item.persentage}</span>
             </div>
+            <div className='h-2 rounded-full bg-slate-800 overflow-hidden'>
+              <div className='h-full rounded-full bg-accent transition-[width] duration-500' style={{ width: item.persentage }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      {others.length > 0 && (
+        <div className='flex flex-wrap gap-2 mt-6'>
+          {others.map((item) => (
+            <span key={item.skill} className='chip'>{item.skill}</span>
+          ))}
         </div>
+      )}
     </div>
   )
 }
 
-export default skillinfo
+export default Skillinfo

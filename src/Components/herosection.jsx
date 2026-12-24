@@ -1,74 +1,68 @@
-import React from "react";
-import { MdLocationPin } from "react-icons/md";
-import { MdEmail } from "react-icons/md";
+import { MdLocationPin, MdEmail } from "react-icons/md";
 import { FaIdCardAlt ,FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6"
 import { PROFILE_DATA } from "../util/data";
 import profilepic from "../assets/profilepic.jpg";
 import Resume from "../assets/MERN-intern-resume.pdf";
 
-
-
-const herosection = () => {
-  let { name, tagline, jobTitle, yearsOfExperience, location, email, skills, github, linkedin, twitter } =
+const Herosection = () => {
+  const { name, tagline, jobTitle, yearsOfExperience, location, email, skills, github, linkedin, twitter } =
     PROFILE_DATA;
+  const socials = [
+    { href: github, label: "GitHub", Icon: FaGithub },
+    { href: linkedin, label: "LinkedIn", Icon: FaLinkedin },
+    { href: twitter, label: "X", Icon: FaXTwitter },
+  ].filter(({ href }) => href);
+
   return (
-    <div id="Home" className=" max-w-screen-xl m-auto flex flex-col text-white p-6 md:p-[50px] justify-around items-center gap-5 lg:gap-0 md:flex-row bg-[#061840]">
-      <div data-aos="fade-down" className="sm:w-[70%] md:w-[60%] lg:w-[40%] ">
-        <h4 className="text-xl my-2">Hi, I&apos;m</h4>
-        <h1 className="text-4xl">{name}</h1>
-        <h4 className="text-2xl">{jobTitle}</h4>
-        <p className="mt-2">{tagline}</p>
-        <a href="#Contact" className="inline-block bg-[#0f9df8] my-[10px] px-[15px] py-[8px] rounded-md border border-[#0f9df8] hover:bg-[#061840]">
-          Contact me
-        </a>{" "}
-        <a href={Resume} download="Shubham-Resume.pdf" className="inline-block ml-3 my-[10px] px-[15px] py-[8px] rounded-md border border-[#0f9df8] hover:bg-[#0f9df8]">
-          Get Resume
-        </a>
-      </div>
-      <div data-aos="fade-up" className="bg-gradient-to-br from-blue-950 to-slate-900 p-6 sm:w-[70%] md:w-[60%] lg:w-[40%] text-center rounded-md">
-        <div className="">
+    <div id="Home" className="bg-navy">
+      <div className="max-w-screen-xl m-auto px-5 sm:px-10 py-12 md:py-16 grid items-center gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr]">
+        <div data-aos="fade-up">
+          <p className="text-xl text-slate-300">Hi, I&apos;m</p>
+          <h1 className="text-5xl lg:text-7xl font-bold mt-1">{name}</h1>
+          <p className="text-2xl lg:text-3xl font-semibold text-accent mt-3">{jobTitle}</p>
+          <p className="mt-5 text-lg leading-relaxed text-slate-300 max-w-[52ch]">{tagline}</p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a href="#Contact" className="btn-primary">Contact me</a>
+            <a href={Resume} download="Shubham-Resume.pdf" className="btn-outline">Get Resume</a>
+          </div>
+          <div className="mt-8 flex gap-3">
+            {socials.map(({ href, label, Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="bg-blue-800/30 hover:bg-blue-800/60 transition-colors p-3 rounded-md text-xl">
+                <Icon />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div data-aos="fade-up" className="card p-6 sm:p-8">
           <img
             src={profilepic}
-            alt=""
-            className="w-[139px] h-[139px] rounded-full bg-slate-400 m-auto"
+            alt={name}
+            className="w-40 h-40 rounded-full object-cover m-auto"
           />
-        </div>
-        <div className="bg-[#061840] mt-3 p-4 rounded-md">
-          <p>{name}</p>
-          <p className="text-slate-500">{jobTitle}</p>
-          <p className="text-slate-500">
-            <MdLocationPin className="inline h-5 relative top-[-2px]" />{" "}
-            {location}
-          </p>
-        </div>
-        <div className="bg-[#061840] mt-3 p-4 rounded-md text-left overflow-auto ">
-          <p className="flex items-center">
-            <MdEmail className="inline mr-[6px]" />
-            {email}
-          </p>
-        </div>
-        <div className="bg-[#061840] mt-3 p-4 rounded-md text-left">
-          <p>
-            <FaIdCardAlt className="inline mr-[6px] relative top-[-2px]" />
-            {yearsOfExperience}
-          </p>
-        </div>
-        <div className="mt-3  flex flex-wrap gap-2 text-left">
-          {
-            skills.map((skill)=>{
-                  return <div className="bg-blue-800/30 px-3 py-1 rounded text-sm" key={skill}>{skill}</div>
-            })
-          }
-        </div>
-        <div className="mt-3  flex flex-wrap gap-2 text-left ">
-           <div className="bg-blue-800/30 px-3 py-3 rounded"><a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub className='text-lg md:text-xl' /></a></div>
-           {linkedin && <div className="bg-blue-800/30 px-3 py-3 rounded"><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin className='text-lg md:text-xl'/></a></div>}
-           {twitter && <div className="bg-blue-800/30 px-3 py-3 rounded"><a href={twitter} target="_blank" rel="noreferrer" aria-label="X"><FaXTwitter className='text-lg md:text-xl'/></a></div>}
+          <ul className="mt-6 space-y-3 text-slate-200">
+            <li className="flex items-center gap-3">
+              <FaIdCardAlt className="shrink-0 text-accent" />
+              {yearsOfExperience}
+            </li>
+            <li className="flex items-center gap-3">
+              <MdLocationPin className="shrink-0 text-accent" />
+              {location}
+            </li>
+            <li className="flex items-center gap-3">
+              <MdEmail className="shrink-0 text-accent" />
+              <a href={`mailto:${email}`} className="break-all hover:underline">{email}</a>
+            </li>
+          </ul>
+          <div className="mt-6 pt-6 border-t border-blue-900 flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <span className="chip" key={skill}>{skill}</span>
+            ))}
+          </div>
         </div>
       </div>
     </div>
   );
 };
 
-export default herosection;
+export default Herosection;

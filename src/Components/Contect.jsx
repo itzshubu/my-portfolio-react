@@ -1,31 +1,45 @@
-import React from "react";
 import { IoMdMail } from "react-icons/io";
 import { IoPhonePortraitOutline } from "react-icons/io5";
 import { MdOutlineWeb } from "react-icons/md";
 import {PROFILE_DATA} from "../util/data"
 
 const Contect = () => {
+  const { email, phone, website } = PROFILE_DATA;
+  const details = [
+    { text: email, href: `mailto:${email}`, Icon: IoMdMail },
+    { text: phone, href: `tel:${phone.replace(/[^+\d]/g, "")}`, Icon: IoPhonePortraitOutline },
+    { text: website, href: website, Icon: MdOutlineWeb },
+  ].filter(({ text }) => text);
+
   return (
-    <div id="Contact" className="pb-5 max-w-screen-xl m-auto">
-      <h2 className="py-5 text-5xl font-bold text-[#0f9df8] text-center mt-10">
-        Contact me
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 md:px-6 mx-5" data-aos="flip-up">
-        <div className="">
-            <div className="py-4 px-6 flex items-center gap-4 border mb-5 rounded bg-gradient-to-br from-blue-950 to-slate-900 border-blue-800 "> <IoMdMail className="border border-solid h-auto w-auto text-[20px] rounded p-2 text-[#67e8f9] border-[#67e8f9]"/> {PROFILE_DATA.email}</div>
-            <div className="py-4 px-6 flex items-center gap-4 border mb-5 rounded bg-gradient-to-br from-blue-950 to-slate-900 border-blue-800"> <IoPhonePortraitOutline className="border border-solid h-auto w-auto text-[20px] rounded p-2 text-[#67e8f9] border-[#67e8f9]" /> {PROFILE_DATA.phone}</div>
-            <div className="py-4 px-6 flex items-center gap-4 border mb-5 rounded bg-gradient-to-br from-blue-950 to-slate-900 border-blue-800"> <MdOutlineWeb className="border border-solid h-auto w-auto text-[20px] rounded p-2 text-[#67e8f9] border-[#67e8f9]"/> {PROFILE_DATA.website}</div>
+    <section id="Contact" className="section">
+      <h2 className="section-title">Contact me</h2>
+      <div className="grid gap-10 md:grid-cols-2">
+        <div className="space-y-4">
+          {details.map(({ text, href, Icon }) => (
+            <a key={text} href={href} className="card p-5 flex items-center gap-4 hover:border-accent transition-colors">
+              <Icon className="shrink-0 text-2xl text-accent" />
+              <span className="break-all">{text}</span>
+            </a>
+          ))}
         </div>
-        <div>
-          <form action="https://formsubmit.co/shubuchoudhary1500@gmail.com" method={"POST"}>
-        <div> <input type="text" name="name" required className="py-4 px-6 flex items-center gap-4 border mb-5 rounded bg-gradient-to-br from-blue-950 to-slate-900 border-blue-800 w-full" placeholder="Name" /> </div>
-        <div> <input type="email" name="email" required className="py-4 px-6 flex items-center gap-4 border mb-5 rounded bg-gradient-to-br from-blue-950 to-slate-900 border-blue-800 w-full" placeholder="Email" /> </div>
-        <div><textarea name="message" required className="py-4 px-6 flex items-center gap-4 border mb-5 rounded bg-gradient-to-br from-blue-950 to-slate-900 border-blue-800 w-full" placeholder="Message"></textarea></div>
-        <div><input type="submit" value={"Submit"} className="py-2 px-6 flex items-center gap-4 border mb-5 rounded  w-full bg-blue-500 hover:bg-inherit cursor-pointer" /></div>
-          </form>
-        </div>
+        <form action={`https://formsubmit.co/${email}`} method="POST" className="space-y-5">
+          <label className="block">
+            Name
+            <input type="text" name="name" autoComplete="name" required className="field" />
+          </label>
+          <label className="block">
+            Email
+            <input type="email" name="email" autoComplete="email" required className="field" />
+          </label>
+          <label className="block">
+            Message
+            <textarea name="message" rows="5" required className="field"></textarea>
+          </label>
+          <button type="submit" className="btn-primary w-full">Send message</button>
+        </form>
       </div>
-    </div>
+    </section>
   );
 };
 

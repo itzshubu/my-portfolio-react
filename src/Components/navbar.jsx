@@ -1,38 +1,54 @@
-import React from 'react'
 import { useState } from 'react'
-import { RiCloseFill } from "react-icons/ri";
-import { CgMenuMotion } from "react-icons/cg";
-import Resume from "../assets/portfolio.png"
+import { RiCloseFill, RiMenu3Line } from "react-icons/ri";
+import Logo from "../assets/portfolio.png"
 
-const navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState()
-  const ToggleMenu = ()=>{
-    setIsMenuOpen(!isMenuOpen)
-  }
+const LINKS = [
+  { href: "#Home", label: "Home" },
+  { href: "#Aboutme", label: "About Me" },
+  { href: "#Skills", label: "Skills" },
+  { href: "#Experience", label: "Experience" },
+  { href: "#Projects", label: "Projects" },
+  { href: "#Contact", label: "Contact Me" },
+]
+
+const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const closeMenu = () => setIsMenuOpen(false)
+
   return (
-    <>
-    <nav className=' max-w-screen-xl m-auto z-10 md:px-20  flex p-5 justify-between text-white items-center  backdrop-blur-[200px] bg-blue-950 relative'>
-         <div className=''>
-            <img src={Resume} className='w-12' alt="portfolio logo"  />
-         </div>
-         <ul className={isMenuOpen?"transition-all duration-300 flex list-none no-underline gap-8 absolute  top-0  left-0 flex-col items-center pt-11 w-3/5 md:pt-0 h-screen bg-black md:w-auto md:flex-row md:h-auto md:static md:bg-inherit backdrop-blur-[200px] z-10":"transform translate-x-[-100%] md:translate-x-[0%]  transition-all duration-300 flex absolute md:static flex-col top-0 left-0 bg-black md:bg-inherit items-center w-[70vw] md:w-auto h-screen md:h-auto md:flex-row list-none no-underline gap-8"}>
-            <li><a href="#Home" onClick={()=>{ToggleMenu()}} className='menu-item'>Home</a></li>
-            <li><a href="#Aboutme" onClick={()=>{ToggleMenu()}} className='menu-item '>About Me</a></li>
-            <li><a href="#Skills" onClick={()=>{ToggleMenu()}} className='menu-item'>Skills</a></li>
-            <li><a href="#Experience" onClick={()=>{ToggleMenu()}} className='menu-item'>Experience</a></li>
-            <li><a href="#Projects" onClick={()=>{ToggleMenu()}} className='menu-item'>Projects</a></li>
-            <li><a href="#Contact" onClick={()=>{ToggleMenu()}} className={isMenuOpen ?"menu-item bg-[#0f9df8] md:bg-inherit my-[10px] m-0 px-[15px] py-[8px] p-0 rounded-md border border-[#0f9df8]  md:border-none":"menu-item"}>Contact Me</a></li>
-         </ul>
-         <div className={isMenuOpen?"h-screen w-screen absolute top-0 left-0 bg-transparent z-[2]":"hidden"} onClick={()=>{ToggleMenu()}}>
-
-         </div>
-         <div className='md:hidden relative z-10'>
-          <button onClick={()=>{ToggleMenu()}} className='bg-blue-800/30 px-3 py-3 rounded'>{isMenuOpen?<RiCloseFill />:<CgMenuMotion />}</button>
-         </div>
+    <nav className='relative bg-blue-950 text-white border-b border-blue-900'>
+      <div className='max-w-screen-xl m-auto h-16 px-5 sm:px-10 flex justify-between items-center'>
+        <a href="#Home" onClick={closeMenu}>
+          <img src={Logo} width="40" height="40" className='w-10 h-10' alt="Shubham, home" />
+        </a>
+        <ul className='hidden md:flex gap-8'>
+          {LINKS.map(({ href, label }) => (
+            <li key={href}><a href={href} className='menu-item'>{label}</a></li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          className='md:hidden bg-blue-800/30 p-3 rounded-md text-xl'
+        >
+          {isMenuOpen ? <RiCloseFill /> : <RiMenu3Line />}
+        </button>
+      </div>
+      {isMenuOpen && (
+        <>
+          <div className='md:hidden absolute top-full left-0 w-full h-screen bg-slate-950/70' onClick={closeMenu} />
+          <ul id="mobile-menu" className='md:hidden absolute top-full left-0 w-full bg-blue-950 border-b border-blue-900 px-5 py-2'>
+            {LINKS.map(({ href, label }) => (
+              <li key={href}><a href={href} onClick={closeMenu} className='block py-3 text-lg'>{label}</a></li>
+            ))}
+          </ul>
+        </>
+      )}
     </nav>
-
-    </>
   )
 }
 
-export default navbar
+export default Navbar

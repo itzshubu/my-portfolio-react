@@ -1,13 +1,26 @@
-import React from 'react'
+/* eslint-disable react/prop-types */
+import { FaGithub } from "react-icons/fa";
+import { FiExternalLink } from "react-icons/fi";
 
-const projectcard = (prop) => {
+const Projectcard = ({ title, description, GithubLink, LiveServerLink }) => {
   return (
-    <div  data-aos="fade-down-right" className='bg-[#0a214e] border border-[#0a214e] mx-2 h-auto px-5 py-5 rounded-md text-center'>
-        <h3 className='text-2xl font-bold my-2'>{prop.title}</h3>
-        <p>{prop.description}</p>
-        <div className='mt-7 md:m-7'><a href={prop.GithubLink} target='_blank' className='hover:bg-[#1f1f38] px-5 py-3 border border-solid mx-2 rounded-md'>Github</a> {prop.LiveServerLink && <a href={prop.LiveServerLink} target='_blank' className='hover:bg-[#1f1f38] px-5 py-3 border border-solid mx-2 rounded-md'>Live link</a>}</div>
-    </div>
+    <article className='card p-6 flex flex-col hover:border-accent transition-colors'>
+      <h3 className='text-xl font-bold'>{title}</h3>
+      <p className='mt-3 mb-6 text-slate-300'>{description}</p>
+      <div className='mt-auto flex gap-6 font-semibold'>
+        {GithubLink && (
+          <a href={GithubLink} target='_blank' rel='noreferrer' aria-label={`${title} on GitHub`} className='inline-flex items-center gap-2 py-1 hover:text-accent transition-colors'>
+            <FaGithub /> GitHub
+          </a>
+        )}
+        {LiveServerLink && (
+          <a href={LiveServerLink} target='_blank' rel='noreferrer' aria-label={`${title} live site`} className='inline-flex items-center gap-2 py-1 text-accent hover:text-white transition-colors'>
+            <FiExternalLink /> Live site
+          </a>
+        )}
+      </div>
+    </article>
   )
 }
 
-export default projectcard
+export default Projectcard
